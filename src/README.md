@@ -16,7 +16,13 @@ Keys: tap `1` / `2` for the previous / next hour and `3` / `4` for the weather, 
 
 Add `?low` for the light version (phones get it automatically), `#serra-debug` for `window.__serra`.
 
+## Languages
+
+English and Brazilian Portuguese, switched in place by the flags (start page, menu, sleep page) and remembered in the browser. English is the default. `?lang=pt` or `?lang=en` in the address opens a page in that language, and the address follows the flags. Texts in the `.html` files carry their Portuguese in `data-pt` (`data-pt-alt`, `data-pt-href`... for attributes); texts made by the code are in `src/pt.js`, English on the left. `CREDITS.pt.txt` goes with `CREDITS.txt`. `src/lang.js` does the switching and is built as a file of its own.
+
 ## Where things are
+
+- `../style.css` colours, type sizes, links and buttons for the whole site, home page included. The walk's own css is at the top of `src/main.js` and uses the same variables.
 
 - `src/main.js` page side: start, keys, holding, prompts, enter/leave. `menu.js` the menu behind Esc. `src/world.js` puts the world together.
 - `src/atmosphere.js` `TIMES`: the look of sunrise / 3 pm / sunset / night; `KEYS`: the sun, moon and light in between.

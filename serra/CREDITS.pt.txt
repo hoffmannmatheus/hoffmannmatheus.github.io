@@ -1,0 +1,59 @@
+UMA CAMINHADA NA SERRA CATARINENSE - créditos
+Editado para esta página: as gravações foram cortadas, filtradas e niveladas; os dados geográficos foram reamostrados, combinados e alterados.
+
+TERRENO
+Elevação: Copernicus DEM GLO-30. (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018,
+  provided under COPERNICUS by the European Union and ESA; all rights reserved.
+Imagens: contains modified Copernicus Sentinel data 2025.
+Cobertura do solo: (c) ESA WorldCover project 2021 / contains modified Copernicus Sentinel data (2021)
+  processed by ESA WorldCover consortium. CC BY 4.0.
+Altura das copas: Meta and World Resources Institute (WRI), High Resolution Canopy Height Maps,
+  source imagery (c) 2016 Maxar. CC BY 4.0.
+
+VOZES (gravações de campo compartilhadas no iNaturalist; CC BY 4.0, exceto as marcadas CC0)
+Curicaca - Theristicus caudatus                            Paulo C. O. Cunha
+    https://www.inaturalist.org/observations/294175834
+Curicaca - Theristicus caudatus                            Miguel A. Paixão
+    https://www.inaturalist.org/observations/263407233
+Sabiá-laranjeira - Turdus rufiventris                      Joaquín
+    https://www.inaturalist.org/observations/316955140
+Bem-te-vi - Pitangus sulphuratus                           Lauu
+    https://www.inaturalist.org/observations/103106518
+Tico-tico - Zonotrichia capensis                           Eduardo Luis Beltrocco
+    https://www.inaturalist.org/observations/99536731
+Gralha-azul - Cyanocorax caeruleus                         Tomás Carranza Perales
+    https://www.inaturalist.org/observations/266693242
+Tiriba-de-testa-vermelha - Pyrrhura frontalis              Patrícia Mees
+    https://www.inaturalist.org/observations/192076768
+Tiriba-de-testa-vermelha - Pyrrhura frontalis              Jessica Souza
+    https://www.inaturalist.org/observations/371322677
+Grimpeiro - Leptasthenura setaria                          Fernando Sessegolo (CC0)
+    https://www.inaturalist.org/observations/38281252
+Grimpeiro - Leptasthenura setaria                          André Ambrozio
+    https://www.inaturalist.org/observations/165489349
+Quero-quero - Vanellus chilensis                           Pablo H Capovilla
+    https://www.inaturalist.org/observations/102004110
+Gavião-carijó - Rupornis magnirostris                      agujaceratops
+    https://www.inaturalist.org/observations/260268571
+Asa-branca - Patagioenas picazuro                          Ricardo Mitidieri (CC0)
+    https://www.inaturalist.org/observations/77035672
+Trinca-ferro - Saltator similis                            Miguel A. Paixão
+    https://www.inaturalist.org/observations/263622048
+Bacurau - Nyctidromus albicollis                           Celso Henrique Varela Rios
+    https://www.inaturalist.org/observations/359331140
+Corujinha-do-mato - Megascops choliba                      Augusto Guerrante
+    https://www.inaturalist.org/observations/319307904
+Corujinha-do-mato - Megascops choliba                      Valentín Alfano
+    https://www.inaturalist.org/observations/380511738
+Rã-cachorro - Physalaemus cuvieri                          Cristiane Colodel
+    https://www.inaturalist.org/observations/97389030
+Grilos - Gryllidae                                         Crebassa Jason (CC0)
+    https://www.inaturalist.org/observations/313387246
+
+SOFTWARE
+three.js (MIT), https://threejs.org
+
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/   CC0: https://creativecommons.org/publicdomain/zero/1.0/
+
+Fotografias em "sobre"
+Do autor de mhsilva.com. Todos os direitos reservados: peça antes de usar.
