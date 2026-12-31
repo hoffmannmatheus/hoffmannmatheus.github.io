@@ -1,0 +1,12 @@
+// The trails as a network of points 2 m apart: for a dog that runs ahead along the path, and for the walk that walks itself.
+export class Trails {
+  constructor(land, skip = ['road', 'yard', 'track']) {
+    this.land = land; const N = this.n = [], ends = []; const link = (a, b) => { const d = Math.hypot(a.x - b.x, a.z - b.z); if (a === b || a.to.some(e => e.n === b)) return; a.to.push({ n: b, d }); b.to.push({ n: a, d }); };
+    for (const k in land.paths) { if (skip.includes(k)) continue; let prev = null, run = 0; const l = land.paths[k], own = []; l.forEach(([x, z], i) => { const n = l[i + 1]; if (!n) return; const d = Math.hypot(n[0] - x, n[1] - z); for (; run < d; run += 2) { const p = { x: x + (n[0] - x) * run / d, z: z + (n[1] - z) * run / d, to: [], k, i: N.length }; N.push(p); own.push(p); if (prev) link(prev, p); prev = p; } run -= d; }); const e = { x: l.at(-1)[0], z: l.at(-1)[1], to: [], k, i: N.length }; N.push(e); link(prev, e); ends.push(own[0], e); }
+    for (const e of ends) { let b = null, bd = 5; for (const p of N) { if (p.k === e.k) continue; const d = Math.hypot(p.x - e.x, p.z - e.z); if (d < bd) { bd = d; b = p; } } if (b) link(e, b); }
+  }
+  nearest(x, z, max = 1e9) { let b = null, bd = max; for (const p of this.n) { const d = Math.abs(p.x - x) + Math.abs(p.z - z) < bd * 1.5 ? Math.hypot(p.x - x, p.z - z) : 1e9; if (d < bd) { bd = d; b = p; } } return b; }
+  // the point `dist` metres further along the trail in the direction (dx, dz)
+  ahead(x, z, dx, dz, dist, max = 7) { let p = this.nearest(x, z, max), from = null; if (!p) return null; while (dist > 0) { let b = null, bs = -.2; for (const { n } of p.to) { if (n === from) continue; const l = Math.hypot(n.x - p.x, n.z - p.z) || 1, s = ((n.x - p.x) * dx + (n.z - p.z) * dz) / l; if (s > bs) { bs = s; b = n; } } if (!b) break; const l = Math.hypot(b.x - p.x, b.z - p.z) || 1; dx = (b.x - p.x) / l; dz = (b.z - p.z) / l; from = p; p = b; dist -= l; } return p; }
+  route(a, b) { const D = new Map([[a, 0]]), F = new Map(), Q = [a], done = new Set(); while (Q.length) { let m = 0; for (let i = 1; i < Q.length; i++) if (D.get(Q[i]) < D.get(Q[m])) m = i; const p = Q.splice(m, 1)[0]; if (done.has(p)) continue; done.add(p); if (p === b) { const o = []; for (let q = b; q; q = F.get(q)) o.unshift(q); return o; } for (const { n, d } of p.to) { const c = D.get(p) + d; if (c < (D.get(n) ?? 1e9)) { D.set(n, c); F.set(n, p); Q.push(n); } } } return null; }
+}

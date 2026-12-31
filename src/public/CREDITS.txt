@@ -1,0 +1,59 @@
+A WALK IN THE SERRA CATARINENSE - credits
+Edited for this page: recordings were trimmed, filtered and level-matched; geodata was resampled, combined and altered.
+
+LAND
+Elevation: Copernicus DEM GLO-30. (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018,
+  provided under COPERNICUS by the European Union and ESA; all rights reserved.
+Imagery: contains modified Copernicus Sentinel data 2025.
+Land cover: (c) ESA WorldCover project 2021 / contains modified Copernicus Sentinel data (2021)
+  processed by ESA WorldCover consortium. CC BY 4.0.
+Canopy height: Meta and World Resources Institute (WRI), High Resolution Canopy Height Maps,
+  source imagery (c) 2016 Maxar. CC BY 4.0.
+
+VOICES (field recordings shared on iNaturalist; CC BY 4.0 unless marked CC0)
+Buff-necked Ibis - Theristicus caudatus                    Paulo C. O. Cunha
+    https://www.inaturalist.org/observations/294175834
+Buff-necked Ibis - Theristicus caudatus                    Miguel A. Paixão
+    https://www.inaturalist.org/observations/263407233
+Rufous-bellied Thrush - Turdus rufiventris                 Joaquín
+    https://www.inaturalist.org/observations/316955140
+Great Kiskadee - Pitangus sulphuratus                      Lauu
+    https://www.inaturalist.org/observations/103106518
+Rufous-collared Sparrow - Zonotrichia capensis             Eduardo Luis Beltrocco
+    https://www.inaturalist.org/observations/99536731
+Azure Jay - Cyanocorax caeruleus                           Tomás Carranza Perales
+    https://www.inaturalist.org/observations/266693242
+Maroon-bellied Parakeet - Pyrrhura frontalis               Patrícia Mees
+    https://www.inaturalist.org/observations/192076768
+Maroon-bellied Parakeet - Pyrrhura frontalis               Jessica Souza
+    https://www.inaturalist.org/observations/371322677
+Araucaria Tit-Spinetail - Leptasthenura setaria            Fernando Sessegolo (CC0)
+    https://www.inaturalist.org/observations/38281252
+Araucaria Tit-Spinetail - Leptasthenura setaria            André Ambrozio
+    https://www.inaturalist.org/observations/165489349
+Southern Lapwing - Vanellus chilensis                      Pablo H Capovilla
+    https://www.inaturalist.org/observations/102004110
+Roadside Hawk - Rupornis magnirostris                      agujaceratops
+    https://www.inaturalist.org/observations/260268571
+Picazuro Pigeon - Patagioenas picazuro                     Ricardo Mitidieri (CC0)
+    https://www.inaturalist.org/observations/77035672
+Green-winged Saltator - Saltator similis                   Miguel A. Paixão
+    https://www.inaturalist.org/observations/263622048
+Common Pauraque - Nyctidromus albicollis                   Celso Henrique Varela Rios
+    https://www.inaturalist.org/observations/359331140
+Tropical Screech-Owl - Megascops choliba                   Augusto Guerrante
+    https://www.inaturalist.org/observations/319307904
+Tropical Screech-Owl - Megascops choliba                   Valentín Alfano
+    https://www.inaturalist.org/observations/380511738
+Cuvier’s Foam Frog - Physalaemus cuvieri                   Cristiane Colodel
+    https://www.inaturalist.org/observations/97389030
+True Crickets - Gryllidae                                  Crebassa Jason (CC0)
+    https://www.inaturalist.org/observations/313387246
+
+SOFTWARE
+three.js (MIT), https://threejs.org
+
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/   CC0: https://creativecommons.org/publicdomain/zero/1.0/
+
+Photographs in "about"
+By the author of mhsilva.com. All rights reserved: please ask before using them.

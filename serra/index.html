@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>a walk in the Serra Catarinense</title>
+    <meta name="description" content="A quiet walk through araucarias, pastures and mist in the highlands of Santa Catarina, Brazil, with a dog called Urso. Runs in the browser.">
+    <link rel="canonical" href="https://mhsilva.com/serra/">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d10">
+    <style>
+      html { height: 100%; color-scheme: dark; background: #0b0d10; }
+      body { min-height: 100%; box-sizing: border-box; margin: 0; padding: 32px 20px; display: grid; grid-template-rows: 1fr auto; justify-content: center; align-items: center; color: #aab2bd; font: 400 16px/1.6 monaco, Consolas, "Lucida Console", monospace; }
+      main { width: min(520px, calc(100vw - 40px)); }
+      h1 { font: inherit; font-weight: 700; color: #d3d7dc; margin: 0 0 6px; }
+      p { margin: 0 0 26px; }
+      a { color: inherit; }
+      a:hover { color: #fff; }
+      a:focus-visible, button:focus-visible { outline: 2px solid #A5E179; outline-offset: 3px; }
+      #links { font-size: 14px; margin: 26px 0 0; }
+      #links a { margin-right: 18px; }
+    </style>
+  </head>
+  <body>
+    <main id="content">
+      <h1>a walk in the Serra Catarinense</h1>
+      <p>Araucárias, pastures, morning mist and Urso. Best with sounds.</p>
+      <div id="start"><noscript>The landscape is drawn by JavaScript, so this page needs it.</noscript></div>
+    </main>
+    <footer id="links"><a href="sleep/">sounds for sleeping</a><a href="../">mhsilva.com</a></footer>
+    <!-- the first words of the walk; <time> is filled in with the hour it starts at -->
+    <template id="opening">
+      <p><time></time>, somewhere in the Serra Catarinense</p>
+      <p>about twenty minutes of sun left</p>
+    </template>
+    <!-- the "about" page of the menu: edit the text here -->
+    <template id="about">
+      <p>This is a quiet walk in the Serra Catarinense, the highlands of southern Brazil. I love this area so much that I want to share with others.</p>
+      <p>This experiment is also useful for my own learning, and it was created mainly with Claude Opus 5.6.</p>
+      <p>I also used lots of my own pictures and videos as reference, like the ones below.</p>
+      <div class="pics">
+        <a href="pics/sunset.webp"><img src="pics/sunset-small.webp" width="400" height="400" alt="Two araucarias in front of a red evening sky"></a>
+        <a href="pics/trail.webp"><img src="pics/trail-small.webp" width="400" height="400" alt="A grassy trail along a fence, araucarias in the last light"></a>
+        <a href="pics/calves.webp"><img src="pics/calves-small.webp" width="400" height="400" alt="Brown and white calves under the trees"></a>
+        <a href="pics/araucaria.webp"><img src="pics/araucaria-small.webp" width="400" height="400" alt="A leaning araucaria at the edge of the woods"></a>
+        <a href="pics/jacu.webp"><img src="pics/jacu-small.webp" width="400" height="400" alt="A jacu, a dark forest bird with a red throat, on a wooden gate"></a>
+      </div>
+    </template>
+    <script type="module" src="serra.js"></script>
+  </body>
+</html>

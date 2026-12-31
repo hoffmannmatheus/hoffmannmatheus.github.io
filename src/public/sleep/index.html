@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>sleep in the Serra Catarinense</title>
+    <meta name="description" content="Wind, water, crickets and the odd owl from the hills of Serra Catarinense, for falling asleep. Sound only.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d10">
+    <style>
+      html { height: 100%; color-scheme: dark; background: #0b0d10; }
+      body { min-height: 100%; box-sizing: border-box; margin: 0; padding: 32px 20px; display: grid; grid-template-rows: 1fr auto; justify-content: center; align-items: center; color: #aab2bd; font: 400 16px/1.6 monaco, Consolas, "Lucida Console", monospace; }
+      main { width: min(430px, calc(100vw - 40px)); }
+      h1 { font: inherit; font-weight: 700; color: #d3d7dc; margin: 0 0 6px; }
+      p { margin: 0 0 26px; }
+      button { font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px solid transparent; padding: 8px 2px; margin: 0 18px 0 0; cursor: pointer; }
+      button:hover, a:hover { color: #fff; }
+      button[aria-pressed=true] { color: #fff; border-color: #aab2bd; }
+      button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #A5E179; outline-offset: 3px; }
+      #play { color: #E1E3E4; background: #354157; padding: 10px 0; margin: 0; width: 96px; flex: none; }
+      #run { display: flex; align-items: center; gap: 24px; margin: 28px 0 0; }
+      #run label { flex: 1; min-width: 0; }
+      fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+      legend, label { padding: 0; font-size: 14px; }
+      input { display: block; width: 100%; margin: 6px 0 0; accent-color: #7d8aa0; }
+      a { color: inherit; }
+      #now { min-height: 1.6em; margin: 18px 0; }
+      #radar { display: block; width: min(340px, 100%); aspect-ratio: 1; margin: 0 auto; }
+      @media (min-width: 900px) { main { width: 850px; display: grid; grid-template-columns: 430px 360px; justify-content: space-between; align-items: center; } #radar { width: 360px; } }
+      #links { font-size: 14px; margin: 26px 0 0; }
+      #links a { margin-right: 18px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div>
+      <h1>sleep in the Serra Catarinense</h1>
+      <p>Wind, water, crickets and the odd owl. No picture, so the screen can go dark.</p>
+      <fieldset id="from"><legend>start at</legend></fieldset>
+      <fieldset id="birds"><legend>birds</legend></fieldset>
+      <fieldset id="timer"><legend>fade out after</legend></fieldset>
+      <div id="run"><button id="play" type="button">play</button><label>volume <input id="vol" type="range" min="0" max="1" step="0.01" value="0.6"></label></div>
+      <p id="now" aria-live="polite"></p>
+      <noscript>The sounds are put together by JavaScript, so this page needs it.</noscript>
+      </div>
+      <canvas id="radar" role="img" aria-label="Radar: the direction and distance of each sound, with you in the middle"></canvas>
+    </main>
+    <footer id="links"><a href="../">take the walk instead</a><a href="../CREDITS.txt">credits</a></footer>
+    <script type="module" src="sleep.js"></script>
+  </body>
+</html>
