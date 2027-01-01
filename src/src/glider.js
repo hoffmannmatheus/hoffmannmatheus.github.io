@@ -2,8 +2,8 @@
 // Nothing here says "turn" or "swing": that comes out of where the forces act. Plain numbers in SI units, no graphics, so it also runs in node (tools/polar.mjs).
 import { Vector3, Quaternion } from 'three';
 export const G = 9.81, MASS = 95;
-// The wings to choose from, for the same pilot. area m2, span m (arched), lines m, trim: how nose-down it is rigged (less = faster), drag: extra, stiff, calm: how hard its swings and its turning are damped, for its size; cloth: what CLOTH in cloth.js should be instead
-export const WINGS = { trainer: { area: 25.5, span: 8.8, lines: 6.6, trim: .016, drag: 0, stiff: 1, calm: 1 }, sport: { area: 17, span: 7.3, lines: 5.5, trim: -.004, drag: .004, stiff: 1.3, calm: 2, cloth: { limp: .1, lip: .07, leg: 5.2, deep: .5, skew: .47 } } };
+// The wings to choose from, for the same pilot. area m2, span m (arched), lines m, trim: how nose-down it is rigged (less = faster), drag: more (or less, a cleaner wing) than the trainer, stiff, calm: how hard its swings and its turning are damped, for its size; cloth: what CLOTH in cloth.js should be instead
+export const WINGS = { trainer: { area: 25.5, span: 8.8, lines: 6.6, trim: .016, drag: 0, stiff: 1, calm: 1 }, sport: { area: 22, span: 8.5, lines: 6.1, trim: .002, drag: -.006, stiff: 1.3, calm: 2, cloth: { limp: .1, lip: .07, leg: 5.2, deep: .5, skew: .47 } } };
 export let KIND, LINES, SPAN, CHORD, AREA, PACE; let S, R, big, W0; // filled in by fit()
 const ARC = [-50, -26, 0, 26, 50].map(a => a * Math.PI / 180), SHARE = [.15, .225, .25, .225, .15];
 export function fit(kind) { W0 = WINGS[KIND = kind]; S = AREA = W0.area; SPAN = W0.span; LINES = W0.lines; CHORD = 2.95 * S / 25.5 * 8.8 / SPAN; R = SPAN / 2 / Math.sin(ARC[4] * 1.12); big = S / 25.5 * (LINES / 6.6) ** 2; PACE = Math.sqrt(25.5 / S); } // PACE: how much faster than the trainer it flies; // big: size of the wing as far as swinging goes
