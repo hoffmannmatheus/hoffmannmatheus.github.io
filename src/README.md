@@ -42,8 +42,25 @@ English and Brazilian Portuguese, switched in place by the flags (start page, me
 
 Coordinates: metres, x east, z south, y up.
 
-## For a soaring version later
+## The flight simulator
 
-- `src/wind.js` already gives a 3D wind at any point, with ridge lift and thermals. Birds, grass and sound read it.
-- The terrain reaches about 18 km out from the origin, not just the walking circle.
-- `player.js` is only a camera controller, so a glider can replace it.
+Part of the walk, same page and same world. Two ways in:
+
+- Beside three of the benches lies a paraglider, with a windsock: E takes off there and then, always with the trainer wing in a moderate wind. The same from the menu ("take a flight", the nearest one). After a landing you can walk on from where you are, as far as you flew; after a crash, from the takeoff.
+- `/serra/?mode=fly` opens the flight menu: wing, wind, hour, weather and start of your choice. (`/serra/?mode=auto` goes straight into the auto walk. Browsers allow sound only after a click or a key.)
+
+Files:
+
+- `flying.js` everything the page shows around a flight: menu, keys, results, the saved picture; `lift()` is the start from a bench, `walk()` the way back to your feet. `main.js` owns the world and decides who is moving: `leave()`, `walk()`, `view()`.
+- `KITS` in `plan.js` are the places: bench, and where you run from. The spots were picked by flying each one many times by program; move one and it may end in a tree. `gear.js` draws what lies there. In `flight.js`, `from.kit` marks these flights: for the first seconds they are steadied a little.
+
+- `vario.js` the instrument: one canvas, shown in the corner of the page or, in the harness, as a screen on the left riser. Only heights above the ground and above the start, and ahead is up: no altitude, no compass.
+- `glider.js` the paraglider: a rigid body under five panels of wing, each with its own air, brake and collapse. No drawing in it, so it runs in node: `node tools/polar.mjs` prints speed and sink for each position of the controls, and a few manoeuvres. `TUNE` has the damping and how it stalls. `node tools/acro.mjs` flies wing overs, a spiral, a spin and a stall; `node tools/acro.mjs roll=10` tries another value.
+- `hands.js` keys to brakes and weight: how fast and how deep each hand goes.
+- Two wings, `WINGS` in `glider.js`: area, span, lines, how fast it is rigged. `fit('sport')` switches every size at once; `flight.ride()` does it for a running page.
+- `cloth.js` the wing as cloth: lying on the grass, filling, coming up, overtaking you, falling over, and again after a landing or a crash. It only hands over to `glider.js` when it really carries the pilot. `CLOTH` has the numbers (`lip`, `empty`, `limp`: how easily it loses its air). `node tools/ground.mjs full` runs takeoffs; `node tools/ground.mjs lip=.06` tries another value.
+- `air.js` the wind for walking and flying; `fly(true)` switches to the full version: flow over the real shape of the hills (solved once per wind, about 0.25 s), thermals that grow over open ground and drift, sinking and rough air behind hills. The strengths are set a little higher than life, the valley is small.
+- `flow.js` the wind threads: each follows the same air the wing feels. Amber rises, blue sinks.
+- `launch.js` where you can take off in a given wind, and why not elsewhere. Each place is tried with a short flight.
+- `flight.js` a flight from run to landing: controls, collisions, cameras, sounds, statistics. `wing.js` the drawing of wing and pilot, `diorama.js` the 3D map.
+- `#serra-debug` in the address gives `__fly` in the console.

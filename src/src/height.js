@@ -2,8 +2,8 @@
 import * as THREE from 'three';
 import { carve, key } from './creeks.js';
 export const N = 1024, NEAR = 1536, MID = 8192, FAR = 46080, BASE = 1181;
-import { PONDS, POND, pondR, pondAt, FARMS, BENCHES, ROCK, CHALE, raise, terrace } from './plan.js'; import { vnoise } from './noise.js';
-export { PONDS, POND, POND2, pondR, pondAt, FARMS, BENCHES, HOMES, ROCK, CHALE, slope, edge, down } from './plan.js'; export { vnoise };
+import { PONDS, POND, pondR, pondAt, FARMS, BENCHES, KITS, ROCK, CHALE, raise, terrace } from './plan.js'; import { vnoise } from './noise.js';
+export { PONDS, POND, POND2, pondR, pondAt, FARMS, BENCHES, KITS, HOMES, ROCK, CHALE, slope, edge, down } from './plan.js'; export { vnoise };
 async function gunzip(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); }
 async function unpack(url, q) {
   const buf = await gunzip(url);
@@ -45,7 +45,7 @@ export class Land {
     for (const [k, a] of [[1.32, .16], [1.24, .22], [1.16, .35], [1.09, .6], [1.03, 1]]) { x.fillStyle = `rgba(255,0,0,${a})`; shore(k); } for (const [a, b, r] of [[8.3, 3.6, 3.4], [5.4, 7.9, 3], [7.3, -2.3, 2.6]]) blot(POND.x + a, POND.z + b, r, .7); }
     blot(290.5, -68.2, 8, .5); blot(282.9, -81.4, 8, .6); blot(7.6, 250.6, 6, .55); blot(5.1, 256.8, 4, .3); blot(-348.57, 230.65, 3, .5);
     for (const l of this.creeks) for (const [d, a] of [[1.5, .2], [.8, .4], [.3, .8]]) for (let i = 0; i + 1 < l.length; i++) { const p = l[i], q = l[i + 1]; if (Math.max(Math.abs(p.x), Math.abs(p.z)) > 520) continue; x.lineCap = 'butt'; x.strokeStyle = `rgba(255,0,0,${a})`; x.lineWidth = 2 * p.w + d; x.beginPath(); x.moveTo(p.x, p.z); x.lineTo(q.x, q.z); x.stroke(); if (d < 2) { x.globalCompositeOperation = 'lighter'; x.strokeStyle = `rgba(0,255,0,${d})`; x.lineWidth = 2 * p.w + d * 1.4; x.stroke(); x.globalCompositeOperation = 'source-over'; } } x.lineCap = 'round'; // green = wet
-    for (const [a, b] of BENCHES) blot(a, b, 1.8, .55); // worn grass around the seats
+    for (const [a, b] of BENCHES) blot(a, b, 1.8, .55); for (const k of KITS) blot(k.x, k.z, 1.7, .6); // worn grass around the seats
     const { road, track, drive, foot, foot2, foot3, foot5, yard } = this.paths; for (const l of [road, track]) { line(l, 4.6, .16); line(l, 3.4, .24); for (const d of [-.82, .82]) { line(off(l, d), 1.15, .4); line(off(l, d), .6, .7); } } line(drive, 3.6, .14); for (const d of [-.74, .74]) { line(off(drive, d), .95, .35); line(off(drive, d), .5, .55); } for (const l of [foot, foot2, foot3, foot5, yard]) { line(l, 1.1, .20); line(l, .62, .32); line(l, .34, .5); }
     const t = new THREE.CanvasTexture(c); t.flipY = false; t.anisotropy = 8; return t;
   }

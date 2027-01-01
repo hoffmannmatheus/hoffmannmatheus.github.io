@@ -8,15 +8,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#2A2F38">
     <link rel="stylesheet" href="../style.css">
+    <style>
+      [hidden] { display: none !important; }
+      fieldset { border: 0; padding: 0; margin: 0 0 16px; font-size: var(--ui); min-width: 0; }
+      legend, label { padding: 0; font-size: var(--small); color: var(--soft); }
+      fieldset button { font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px solid transparent; padding: 7px 2px; margin: 0 14px 0 0; cursor: pointer; opacity: .75; text-align: left; }
+      fieldset button:is(:hover, [aria-pressed=true]) { opacity: 1; }
+      fieldset button[aria-pressed=true] { border-color: currentColor; }
+      input[type=range] { display: block; width: 100%; margin: 6px 0 0; }
+      #model { position: relative; overflow: hidden; margin: 0 -15px; aspect-ratio: 1.05; max-height: 62vh; }
+      #model canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+      #model .spot { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+      #model .spot button { position: absolute; transform: translate(-50%, -50%); min-width: 26px; height: 26px; padding: 0 6px; box-sizing: border-box; font: 400 var(--small)/1 var(--font); color: var(--ink); background: var(--key); border: 1px solid var(--ink); border-radius: 13px; cursor: pointer; }
+      #model .spot button[aria-pressed=true] { color: var(--bg); background: var(--go); border-color: var(--go); }
+      #say { font-size: var(--small); color: var(--soft); min-height: 2.6em; margin: 8px 0 14px; }
+      #go { font-size: var(--ui); padding: 10px 18px; }
+      @media (min-width: 940px) { .wide main, .wide header, .wide footer { max-width: 1120px; } #plan:not([hidden]), #after:not([hidden]) { display: grid; grid-template-columns: 350px 1fr; gap: 36px; align-items: start; } #model { margin: 0; aspect-ratio: 1.28; max-height: 72vh; } .slot { grid-column: 2; grid-row: 1; } }
+    </style>
   </head>
   <body>
     <header><span data-langs></span></header>
     <main id="content">
-      <h1 data-pt="uma caminhada na Serra Catarinense">a walk in the Serra Catarinense</h1>
-      <p data-pt="Araucárias, campos, neblina e o Urso. Melhor com som.">Araucárias, pastures, morning mist and Urso. Best with sounds.</p>
+      <!-- one page for both: the walk, and the flight menu (?mode=fly). ?mode=auto starts the walk that walks itself -->
+      <div id="walk">
+        <h1 data-pt="uma caminhada na Serra Catarinense">a walk in the Serra Catarinense</h1>
+        <p data-pt="Araucárias, campos, neblina e o Urso. Melhor com som.">Araucárias, pastures, morning mist and Urso. Best with sounds.</p>
+      </div>
+      <div id="flight" hidden>
+        <h1 id="title"></h1>
+        <p id="intro" data-pt="Um parapente, o vento que dá para ver, e os morros da caminhada.">A paraglider, wind you can see, and the hills from the walk.</p>
+      </div>
       <div id="start"><noscript>A paisagem é desenhada com JavaScript, esta página precisa dele. / The landscape is drawn by JavaScript, so this page needs it.</noscript></div>
+      <div id="sky" hidden></div>
     </main>
-    <footer><a href="sleep/" data-pt="sons para dormir">sounds for sleeping</a><a href="../">mhsilva.com</a></footer>
+    <footer><a id="to-fly" href="?mode=fly" data-pt="voar de parapente">take a flight</a><a id="to-walk" href="./" hidden data-pt="fazer a caminhada">take the walk instead</a><a href="sleep/" data-pt="sons para dormir">sounds for sleeping</a><a href="../">mhsilva.com</a></footer>
     <!-- the first words of the walk; <time> is filled in with the hour it starts at -->
     <template id="opening">
       <p data-pt="<time></time>, em algum lugar da Serra Catarinense"><time></time>, somewhere in the Serra Catarinense</p>

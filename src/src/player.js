@@ -1,10 +1,11 @@
 // First-person stroll. Kept separate from the world so a glider controller can take its place later.
 import * as THREE from 'three';
 import { SPECIES } from './treegen.js'; import { pushOut } from './farms.js'; import { pondAt, pondR } from './height.js';
-export const RADIUS = 500; const EYE = 1.68;
+export const RADIUS = 500; // how far from the middle one can walk, unless a flight ended further out (limit)
+ const EYE = 1.68;
 export class Walker {
   constructor(cam, el, land, forest, blocks) {
-    Object.assign(this, { cam, el, land, forest, blocks }); this.p = new THREE.Vector3(9.8, 0, 2); this.v = new THREE.Vector2(); this.yaw = 0; this.pitch = 0; this.ty = 0; this.tp = 0; this.keys = {}; this.on = false; this.bob = 0; this.y = 0; this.touch = { x: 0, y: 0 }; this.held = {}; /* which thumbs are down */ this.onstep = null; this.moved = 0; this.sens = 1; this.seat = null; this.eye = EYE; this.look(90.6, -2.5); this.p.y = land.heightAt(this.p.x, this.p.z);
+    Object.assign(this, { cam, el, land, forest, blocks }); this.p = new THREE.Vector3(9.8, 0, 2); this.v = new THREE.Vector2(); this.yaw = 0; this.pitch = 0; this.ty = 0; this.tp = 0; this.keys = {}; this.on = false; this.bob = 0; this.y = 0; this.touch = { x: 0, y: 0 }; this.held = {}; /* which thumbs are down */ this.onstep = null; this.moved = 0; this.sens = 1; this.seat = null; this.limit = RADIUS; this.eye = EYE; this.look(90.6, -2.5); this.p.y = land.heightAt(this.p.x, this.p.z);
     addEventListener('keydown', e => { if (!this.on || e.metaKey || e.ctrlKey || e.altKey) return; this.keys[e.code] = 1; if (/^(Arrow|Space)/.test(e.code)) e.preventDefault(); }); addEventListener('keyup', e => { this.keys[e.code] = 0; }); addEventListener('blur', () => { this.keys = {}; });
     addEventListener('mousemove', e => { if (!this.on) return; const locked = document.pointerLockElement === el; if (!locked && !this.drag) return; const s = .0021 * this.sens; const cl = v => Math.max(-140, Math.min(140, v)); this.turned = performance.now(); this.ty -= cl(e.movementX) * s; this.tp = Math.max(-1.35, Math.min(1.35, this.tp - cl(e.movementY) * s)); });
     el.addEventListener('mousedown', () => { this.drag = this.on; }); addEventListener('mouseup', () => { this.drag = false; });
@@ -15,6 +16,8 @@ export class Walker {
   look(az, el) { this.yaw = this.ty = -az * Math.PI / 180; this.pitch = this.tp = el * Math.PI / 180; }
   // the bench within reach, and getting on and off it
   bench() { return this.seats?.find(s => Math.hypot(s.bx - this.p.x, s.bz - this.p.z) < 2.7); }
+  // the paraglider within reach, if it is nearer than the bench beside it or you are looking at it
+  kit() { const near = (x, z) => Math.hypot(x - this.p.x, z - this.p.z), b = this.bench(); return this.kits?.find(k => { const d = near(k.x, k.z); return d < 2.4 && (!b || d < near(b.bx, b.bz) - .5 || (-(k.x - this.p.x) * Math.sin(this.yaw) - (k.z - this.p.z) * Math.cos(this.yaw)) / d > .87); }); }
   sit(b = this.bench()) { if (this.seat || !b) { this.seat = null; return; } this.seat = b; this.keys = {}; this.v.set(0, 0); const a = -b.az * Math.PI / 180; this.ty = a + Math.round((this.yaw - a) / 6.28318) * 6.28318; this.tp = -.03; this.soft = 1; }
   update(dt) {
     const k = this.keys, L = this.land; let f = (k.KeyW || k.ArrowUp ? 1 : 0) - (k.KeyS || k.ArrowDown ? 1 : 0) - this.touch.y, s = (k.KeyD ? 1 : 0) - (k.KeyA ? 1 : 0) + this.touch.x; if (k.ArrowLeft) this.ty += dt * 1.3; if (k.ArrowRight) this.ty -= dt * 1.3;
@@ -22,7 +25,7 @@ export class Walker {
     const a = 1 - Math.exp(-dt * (this.soft ? 3.5 : 16)); this.eye += ((this.seat ? 1.16 + (this.seat.up || 0) : this.petting ? 1.02 : this.dip > 0 ? .75 : EYE) - this.eye) * (1 - Math.exp(-dt * 3.6)); this.yaw += (this.ty - this.yaw) * a; this.pitch += (this.tp - this.pitch) * a;
     const l = Math.hypot(f, s), run = k.ShiftLeft || k.ShiftRight; let sp = run ? 7.5 : 3.1; if (l > 1) { f /= l; s /= l; } const sy = Math.sin(this.yaw), cy = Math.cos(this.yaw); let wx = -sy * f + cy * s, wz = -cy * f - sy * s; { const A = this.auto; if (A && !this.seat && this.on) { const dx = A.x - this.p.x, dz = A.z - this.p.z, q = Math.hypot(dx, dz) || 1; wx = dx / q; wz = dz / q; sp = A.sp; } } // walking by itself: stroll.js says where to
     const deck = L.deckAt(this.p.x, this.p.z), n = deck === undefined ? L.normalAt(this.p.x, this.p.z, 1) : [0, 1, 0], up = -(n[0] * wx + n[2] * wz) / n[1]; sp *= up > 0 ? 1 / (1 + up * 1.5) : 1 - Math.min(.25, -up * .3); if (up > 1.1) sp *= .15; { const q = deck === undefined && L.wetAt(this.p.x, this.p.z); if (q && this.p.y < q.y) sp *= .6; } // wading
-    const r = Math.hypot(this.p.x, this.p.z); if (r > RADIUS - 30) { const o = (wx * this.p.x + wz * this.p.z) / r; if (o > 0) { const m = Math.min(1, Math.max(0, (r - RADIUS + 30) / 30)); wx -= this.p.x / r * o * m; wz -= this.p.z / r * o * m; } }
+    const r = Math.hypot(this.p.x, this.p.z); if (r > this.limit - 30) { const o = (wx * this.p.x + wz * this.p.z) / r; if (o > 0) { const m = Math.min(1, Math.max(0, (r - this.limit + 30) / 30)); wx -= this.p.x / r * o * m; wz -= this.p.z / r * o * m; } }
     const e = 1 - Math.exp(-dt * 7); this.v.x += (wx * sp - this.v.x) * e; this.v.y += (wz * sp - this.v.y) * e; this.p.x += this.v.x * dt; this.p.z += this.v.y * dt; if (this.seat) { const k = 1 - Math.exp(-dt * 4); this.p.x += (this.seat.x - this.p.x) * k; this.p.z += (this.seat.z - this.p.z) * k; }
     this.forest.near(this.p.x, this.p.z, 8, (t, d) => { if (t.sp === 10 || t.sp === 11) return; const R = .32 + SPECIES[t.sp].h * t.s * .017; if (d < R) { const q = (R - d) / Math.max(d, .01); this.p.x += (this.p.x - t.x) * q; this.p.z += (this.p.z - t.z) * q; } });
     if (!this.seat) { pushOut(this.blocks, this.p); this.herd?.push(this.p); } { const q = pondR(this.p.x, this.p.z); if (q < .97 && q > .01) { const POND = pondAt(this.p.x, this.p.z); this.p.x = POND.x + (this.p.x - POND.x) * .97 / q; this.p.z = POND.z + (this.p.z - POND.z) * .97 / q; } } // wet boots, no swimming

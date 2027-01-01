@@ -34,7 +34,7 @@ void main(){ vec3 p=position,n=normal; float L=abs(aL);
   else if(L>=1.&&L<5.){ float ph=L<2.?0.:(L<3.?3.1416:(L<4.?1.5708:4.7124)); float k=sin(uAnim.z+ph)*uHead.w; float y=max(min(uHead.x,.86)-p.y,0.); p.z+=y*k; p.y+=max(0.,cos(uAnim.z+ph))*uHead.w*.12*step(.001,uHead.w)*y; }
   else { float a=uHead.y*smoothstep(uHead.z-.10*uHead.x,uHead.z+.26*uHead.x,p.z); vec2 q=(p.yz-vec2(uHead.x,uHead.z))*(1.+.17*max(a,0.)*step(.9,uHead.x)); p.yz=vec2(q.x*cos(a)-q.y*sin(a),q.x*sin(a)+q.y*cos(a))+vec2(uHead.x,uHead.z); vec2 m=n.yz; n.yz=vec2(m.x*cos(a)-m.y*sin(a),m.x*sin(a)+m.y*cos(a)); }
   vec4 w=modelMatrix*vec4(p,1.); if(uPerch.z>0.) w.xz+=gust(uPerch.xy).xy*uPerch.z; /* sway with the branch */  vN=mat3(modelMatrix)*n; vC=aC; vW=w.xyz; gl_Position=${sh ? 'uVP*w' : 'projectionMatrix*viewMatrix*w'}; }`;
-const FRAG = COMMON + /* glsl */`in vec3 vW,vN,vC; layout(location=0) out vec4 o; void main(){ vec3 n=normalize(vN),v=normalize(uCam-vW); if(!gl_FrontFacing) n=-n; float vis=sunVis(vW,n); float t=texture(tNoise,vW.xz*.7+vW.y*.4).g; vec3 a=vC*(.8+.4*t);
+const FRAG = COMMON + /* glsl */`in vec3 vW,vN,vC; layout(location=0) out vec4 o; void main(){ vec3 n=normalize(vN),v=normalize(uCam-vW); if(!gl_FrontFacing) n=-n; float vis=sunVis(vW,n); float t=texture(tNoise,vW.xz*.7+vW.y*.4).g; vec3 a=max(vC,0.)*(.8+.4*t);
   vec3 c=a*(uSunCol*vis*sat(dot(n,uSunDir)*.85+.15)+ambient(n)*(.65+.35*n.y)); c+=a*uSunCol*vis*pow(1.-sat(dot(n,v)),3.)*.35*sat(dot(-v,uSunDir)+.4); o=vec4(aerial(c,vW),1.); }`;
 export class Creatures {
   constructor(U, land, wind, forest, audio) {
