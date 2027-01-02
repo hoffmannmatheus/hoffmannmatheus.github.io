@@ -40,14 +40,16 @@ function walk(q) { const P = world.player, L = world.land, D = world.dog; if (q)
 let page = asked === 'fly' ? 'fly' : 'walk'; const TITLE = { walk: 'a walk in the Serra Catarinense', fly: 'a flight in the Serra Catarinense' };
 function view(p, push) {
   page = p; const f = p === 'fly', $ = id => document.getElementById(id); for (const [id, v] of [['walk', !f], ['flight', f], ['start', !f || !ready], ['sky', f && ready], ['to-fly', !f], ['to-walk', f]]) $(id).hidden = !v; root.classList.toggle('wide', f); if (f && !$('title').firstChild) put($('title'), TITLE.fly); document.title = tr(TITLE[p]);
-  const u = new URL(location.href), m = f ? 'fly' : null; if (u.searchParams.get('mode') === m || u.searchParams.get('mode') === 'auto' && !f) return; f ? u.searchParams.set('mode', m) : u.searchParams.delete('mode'); try { history[push ? 'pushState' : 'replaceState'](null, '', u); } catch { }
+  if (f || new URLSearchParams(location.search).get('mode') !== 'auto') address(f ? 'fly' : null, push);
 }
 function switchTo(p, push) { if (p === page) return; view(p, push); if (!ready) return; p === 'fly' ? sky_.open() : sky_.close(); }
 const W = [['clear', 'clear'], ['some', 'some clouds'], ['overcast', 'overcast']];
 function setWeather(k) { if (intro || k === world.atmo.weather) return; world.setWeather(k, calm ? 2 : 7); if (!pic.on && (document.pointerLockElement || touch)) show(touch && !auto.on ? 1e6 : 4); }
 // the walk that walks itself: on until you take a step
 let lockScreen = null;
-function drift(v = !auto.on) { if (intro || v === auto.on) return; if (v) { auto.start(); show(6); navigator.wakeLock?.request('screen').then(l => { auto.on ? lockScreen = l : l.release(); }).catch(() => { }); } else { auto.stop(); lockScreen?.release(); lockScreen = null; if (on) { const paused = !touch && !document.pointerLockElement; show(touch || paused ? 1e6 : 4); } } self.setAttribute('aria-pressed', auto.on); root.classList.toggle('serra-auto', auto.on); }
+function drift(v = !auto.on) { if (intro || v === auto.on) return; if (v) { auto.start(); show(6); navigator.wakeLock?.request('screen').then(l => { auto.on ? lockScreen = l : l.release(); }).catch(() => { }); } else { auto.stop(); lockScreen?.release(); lockScreen = null; if (on) { const paused = !touch && !document.pointerLockElement; show(touch || paused ? 1e6 : 4); } } self.setAttribute('aria-pressed', auto.on); root.classList.toggle('serra-auto', auto.on); address(auto.on ? 'auto' : null); }
+// what the address says after ?mode=
+function address(m, push) { const u = new URL(location.href); if (u.searchParams.get('mode') === m) return; m ? u.searchParams.set('mode', m) : u.searchParams.delete('mode'); try { history[push ? 'pushState' : 'replaceState'](null, '', u); } catch { } }
 // time and weather: a tap goes to the next one, holding lets it run until you let go
 let grip = null; const AXIS = { time: { tap: d => turn(d), run: d => world.scrub(d) }, sky: { tap: d => sky(d), run: d => world.atmo.nudge(d) } };
 function hold(axis, d) { if (intro || !on) return; release(); const g = grip = { axis, d, on: false }; g.t = setTimeout(() => { g.on = true; AXIS[axis].run(d); if (!pic.on && !menu.open) show(1e6); }, 260); }
